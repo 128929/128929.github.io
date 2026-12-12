@@ -37,6 +37,17 @@
 
 本次拆分以旧生成文件为基准，保留完整字符序列、行尾及历史覆盖；浏览器实测与 Pages 部署确认仍需进行。
 
+## 主题核心与回归保护
+
+`site-src/theme/` 是 `js/main.js` 的维护源文件，包含九个按原有顺序拼接的片段。它们共享同一个 DOMContentLoaded 回调作用域，不是独立 ES 模块；不要单独执行或调整拼接顺序。原页面引用不变。
+
+- `04-scroll-toc.js`：滚动与目录；`09-lifecycle.js`：首次初始化、PJAX refresh 和解密事件。
+- `05-theme-rightside.js`：主题切换及右侧工具；`03-media-gallery.js`：图库、灯箱。
+- 运行 `npm run test:static` 可在 Node 环境中检查生成资源一致性、粒子渲染数量、移动端半径、鼠标连线、触屏、缩放、防重复创建及 reduced-motion。该测试使用模拟 DOM 和 Canvas，不代表真实浏览器视觉验证。
+- 真实浏览器回归可在根目录运行 `python -m http.server 4173` 后，另开终端运行 `npm run test:e2e`（需先安装依赖与 Cypress）。
+
+事件绑定风险与后续处理方案见 [维护审计](docs/runtime-audit.md)。粒子代码必须保留，不得以性能优化为由默认移除。
+
 ## 原有 Vue 文章页工程说明（保留）
 
 ### 文章详情页前端工程

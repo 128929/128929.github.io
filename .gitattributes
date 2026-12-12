@@ -3,3 +3,5 @@
 /css/custom.css -text
 /site-src/js/** -text
 /site-src/css/** -text
+/js/main.js -text
+/site-src/theme/** -text

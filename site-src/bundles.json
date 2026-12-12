@@ -16,5 +16,16 @@
     "site-src/css/07-aside-content-overrides.css",
     "site-src/css/08-article-aside.css",
     "site-src/css/09-final-visual-overrides.css"
+  ],
+  "js/main.js": [
+    "site-src/theme/01-header-sidebar.js",
+    "site-src/theme/02-code-tools.js",
+    "site-src/theme/03-media-gallery.js",
+    "site-src/theme/04-scroll-toc.js",
+    "site-src/theme/05-theme-rightside.js",
+    "site-src/theme/06-menu-copyright.js",
+    "site-src/theme/07-page-widgets.js",
+    "site-src/theme/08-content-enhancements.js",
+    "site-src/theme/09-lifecycle.js"
   ]
 }

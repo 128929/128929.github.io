@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "build:static": "node scripts/build-static-assets.mjs --write",
     "check:static": "node scripts/build-static-assets.mjs --check && node scripts/check-static-site.mjs",
+    "test:static": "node --test tests/static/*.test.mjs",
     "lint:eslint": "eslint --ext .js,.vue,.ts src",
     "lint:style": "stylelint \"src/**/*.css\"",
     "lint": "npm run lint:eslint",
