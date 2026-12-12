@@ -1,0 +1,186 @@
+/* ==== 从这里开始：首页 Banner 红叶暖调点缀色增强包 ==== */
+/* 仅首页生效 */
+body[data-type="index"] {
+  --autumn-gold: rgba(255, 214, 170, 0.96);
+  --autumn-amber: rgba(255, 186, 120, 0.95);
+  --autumn-red: rgba(255, 120, 90, 0.92);
+  --autumn-line: rgba(255, 186, 120, 0.55);
+}
+
+/* 1) 顶部导航：当前项/hover 下划线与文字 */
+body[data-type="index"] #nav a:hover,
+body[data-type="index"] #nav .site-page:hover {
+  color: var(--autumn-gold) !important;
+}
+body[data-type="index"] #nav .site-page:after,
+body[data-type="index"] #nav a:after {
+  background: var(--autumn-line) !important;
+}
+
+/* 2) 首页 Banner 的滚动提示箭头（你图里中间那个向下箭头） */
+body[data-type="index"] #page-header #scroll-down,
+body[data-type="index"] #page-header .scroll-down,
+body[data-type="index"] #page-header .scroll-down .scroll-down-effects,
+body[data-type="index"] #page-header #scroll-down i,
+body[data-type="index"] #page-header .scroll-down i {
+  color: var(--autumn-amber) !important;
+  text-shadow: 0 10px 28px rgba(0,0,0,0.55);
+}
+body[data-type="index"] #page-header #scroll-down:hover,
+body[data-type="index"] #page-header .scroll-down:hover,
+body[data-type="index"] #page-header #scroll-down:hover i,
+body[data-type="index"] #page-header .scroll-down:hover i {
+  color: var(--autumn-red) !important;
+}
+
+/* 3) Banner 内链接 hover 更暖 */
+body[data-type="index"] #page-header a:hover {
+  color: var(--autumn-amber) !important;
+}
+
+/* 4) 若首页有按钮（如 Follow / 站点按钮），hover 变暖色 */
+body[data-type="index"] .button--animated,
+body[data-type="index"] .btn,
+body[data-type="index"] button,
+body[data-type="index"] input[type="button"],
+body[data-type="index"] input[type="submit"] {
+  border-color: rgba(255,186,120,0.22) !important;
+}
+body[data-type="index"] .button--animated:hover,
+body[data-type="index"] .btn:hover,
+body[data-type="index"] button:hover,
+body[data-type="index"] input[type="button"]:hover,
+body[data-type="index"] input[type="submit"]:hover {
+  background: rgba(255, 186, 120, 0.16) !important;
+  border-color: rgba(255,186,120,0.42) !important;
+  color: var(--autumn-gold) !important;
+}
+
+/* 5) 首页顶部区域若有图标（如社交 icon）hover 更贴合 */
+body[data-type="index"] .social-icon a:hover,
+body[data-type="index"] .social-icon i:hover,
+body[data-type="index"] .icon a:hover,
+body[data-type="index"] i:hover {
+  color: var(--autumn-amber) !important;
+}
+
+/* 6) 首页 Banner 标题渐变更偏暖（如果你的标题本来是渐变色） */
+body[data-type="index"] #page-header #site-title,
+body[data-type="index"] #page-header .site-title {
+  background-image: linear-gradient(90deg, rgba(255,214,170,0.96), rgba(255,170,140,0.92)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* ==== 到这里结束：首页 Banner 红叶暖调点缀色增强包 ==== */
+/* ==== 从这里开始：主页 Banner 背景替换为秋林壁纸，并启用暖色点缀（仅首页） ==== */
+#page-header.full_page {
+  background-image: url('/img/autumn-forest.png') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+}
+
+/* 顶部导航 hover 与下划线暖色（仅首页） */
+#page-header.full_page #nav a:hover,
+#page-header.full_page #nav .site-page:hover {
+  color: rgba(255, 214, 170, 0.96) !important;
+}
+#page-header.full_page #nav .site-page:after,
+#page-header.full_page #nav a:after {
+  background: rgba(255, 186, 120, 0.55) !important;
+}
+
+/* 滚动提示箭头暖色与 hover 红（仅首页） */
+#page-header.full_page #scroll-down,
+#page-header.full_page .scroll-down,
+#page-header.full_page .scroll-down .scroll-down-effects,
+#page-header.full_page #scroll-down i,
+#page-header.full_page .scroll-down i {
+  color: rgba(255, 186, 120, 0.95) !important;
+  text-shadow: 0 10px 28px rgba(0,0,0,0.55);
+}
+#page-header.full_page #scroll-down:hover,
+#page-header.full_page .scroll-down:hover,
+#page-header.full_page #scroll-down:hover i,
+#page-header.full_page .scroll-down:hover i {
+  color: rgba(255, 120, 90, 0.92) !important;
+}
+
+/* Banner 内链接/按钮 hover 暖色（仅首页） */
+#page-header.full_page a:hover { color: rgba(255, 186, 120, 0.95) !important; }
+#page-header.full_page .button--animated,
+#page-header.full_page .btn,
+#page-header.full_page button,
+#page-header.full_page input[type='button'],
+#page-header.full_page input[type='submit'] { border-color: rgba(255,186,120,0.22) !important; }
+#page-header.full_page .button--animated:hover,
+#page-header.full_page .btn:hover,
+#page-header.full_page button:hover,
+#page-header.full_page input[type='button']:hover,
+#page-header.full_page input[type='submit']:hover {
+  background: rgba(255, 186, 120, 0.16) !important;
+  border-color: rgba(255,186,120,0.42) !important;
+  color: rgba(255, 214, 170, 0.96) !important;
+}
+
+/* 社交图标 hover 暖色（仅首页） */
+#page-header.full_page .social-icon a:hover,
+#page-header.full_page .social-icon i:hover,
+#page-header.full_page .icon a:hover,
+#page-header.full_page i:hover { color: rgba(255, 186, 120, 0.95) !important; }
+
+/* 标题暖色渐变（仅首页） */
+  #page-header.full_page #site-title,
+  #page-header.full_page .site-title {
+    background-image: linear-gradient(90deg, rgba(255,214,170,0.96), rgba(255,170,140,0.92)) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+  }
+  /* ==== 到这里结束：主页 Banner 背景替换与暖色点缀 ==== */
+/* ==== 从这里开始：Footer 底部区域改暗色（覆盖粉色渐变） ==== */
+
+/* Butterfly 常见 Footer 容器 */
+#footer,
+#footer-wrap,
+#footer-bar,
+.footer,
+.footer-wrap {
+  background: rgba(10, 14, 26, 0.92) !important;
+  color: rgba(255,255,255,0.80) !important;
+  border-top: 1px solid rgba(255,255,255,0.10) !important;
+}
+
+/* 有些版本用 #footer::before / #footer::after 画上方那条渐变/圆角条，直接压暗 */
+#footer::before,
+#footer::after,
+#footer-wrap::before,
+#footer-wrap::after {
+  background: rgba(10, 14, 26, 0.92) !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Footer 内文本/链接 */
+#footer a,
+#footer-wrap a,
+.footer a {
+  color: rgba(255,255,255,0.86) !important;
+  text-decoration-color: rgba(255,255,255,0.35) !important;
+}
+#footer a:hover,
+#footer-wrap a:hover,
+.footer a:hover {
+  color: rgba(255, 186, 120, 0.95) !important; /* 暖色点缀 */
+}
+
+/* Footer 内分割线/小字 */
+#footer hr,
+#footer-wrap hr,
+#footer .footer-separator,
+#footer-wrap .footer-separator {
+  border-color: rgba(255,255,255,0.10) !important;
+}
+
+/* ==== 到这里结束：Footer 底部区域改暗色 ==== */

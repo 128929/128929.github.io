@@ -25,6 +25,18 @@
 
 部署以 GitHub Pages 实际设置为准；本次未确认 Pages 发布来源，不要直接用 dist/ 覆盖仓库根目录。历史修改说明见 IMPLEMENTATION_MAPPING.md 与 MODIFICATION_LOG.md。
 
+## 自定义 JS / CSS 模块化维护
+
+`site-src/js/` 与 `site-src/css/` 是自定义资源的维护源文件，按编号及 `site-src/bundles.json` 的顺序原样拼接。生成产物仍然是 `js/custom.js` 和 `css/custom.css`，所有网页继续加载原路径。不要同时手工维护源文件和生成产物。
+
+- 粒子背景逻辑：`site-src/js/04-particles.js`；相关早期背景样式：`site-src/css/03-particles-background.css`。后置视觉覆盖仍按原级联顺序保留（也可能影响粒子背景）。
+- 其他 JS：页面初始化、运行时间、文章侧栏、导航；CSS：基础样式、文章布局、主题覆盖、Banner/Footer、最终视觉覆盖。
+- 修改模块后，执行 `npm run build:static` 生成兼容原站点的资源；提交时同时包含源文件和生成产物。
+- 执行 `node scripts/build-static-assets.mjs --check` 验证 JS 语法及生成产物是否逐字节一致；执行 `npm run check:static` 额外检查静态 HTML 的根路径 CSS/JS 引用。
+- 不要单独在页面加载这些模块：它们是顺序拼接片段，而非独立 ES 模块。暂不去重、不调整 CSS 优先级或事件顺序。此设计无需安装 npm 依赖即可拼接（需要 Node.js）。
+
+本次拆分以旧生成文件为基准，保留完整字符序列、行尾及历史覆盖；浏览器实测与 Pages 部署确认仍需进行。
+
 ## 原有 Vue 文章页工程说明（保留）
 
 ### 文章详情页前端工程

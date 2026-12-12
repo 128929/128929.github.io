@@ -1,0 +1,125 @@
+/* ==== 从这里开始：白色背景 + 粒子连线动画（canvas） ==== */
+/* 说明：
+   - JS 会注入 <canvas id="particle-canvas"> 到 body 最前面
+   - canvas fixed 全屏，z-index 最底层，不挡点击（pointer-events:none）
+   - 强制背景白色，覆盖主题原有背景图/渐变
+*/
+
+/* 全站白色底（覆盖主题背景图/渐变） */
+html, body {
+  background: #fff !important;
+}
+
+/* 如果主题用 body::before / #web_bg 等做背景，这里强制关掉 */
+#web_bg,
+#web_bg::before,
+body::before,
+body::after {
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+/* 粒子画布：固定全屏，永远在内容后面 */
+#particle-canvas, #particle-canvas-2 {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 确保页面内容层级在 canvas 之上（避免被覆盖） */
+#body-wrap,
+#page,
+#content-inner,
+#aside-content,
+main,
+header,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* 减少动画偏好：只保留白底，不显示 canvas */
+@media (prefers-reduced-motion: reduce) {
+  #particle-canvas { display: none !important; }
+}
+/* ==== 到这里结束：白色背景 + 粒子连线动画（canvas） ==== */
+/* ==== 从这里开始：暗色整体风格 + 可交互粒子连线背景（canvas） ==== */
+/* 说明：
+   - JS 会注入 <canvas id="particle-canvas"> 到 body 最前面
+   - canvas fixed 全屏，z-index 最底层，不挡点击（pointer-events:none）
+   - 覆盖主题背景为暗色；卡片更暗更通透；文字更亮
+*/
+
+/* 全局暗色背景（覆盖主题背景图/渐变） */
+html, body {
+  background: #0b1020 !important;
+  color: rgba(255,255,255,0.86);
+}
+
+/* 如果主题用 body::before / #web_bg 等做背景，这里强制关掉 */
+#web_bg,
+#web_bg::before,
+body::before,
+body::after {
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+/* 粒子画布：固定全屏，永远在内容后面 */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 确保页面内容层级在 canvas 之上 */
+#body-wrap,
+#page,
+#content-inner,
+#aside-content,
+main,
+header,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* 让主要卡片变成暗色半透明（不破坏布局，只调颜色） */
+.card-widget,
+#post,
+#page,
+#recent-posts .recent-post-item,
+.layout > div:first-child,
+#aside-content .card-widget {
+  background: rgba(20, 26, 48, 0.78) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25) !important;
+}
+
+/* 标题/链接更亮，hover 更明显 */
+a, .site-title, .post-title, .card-widget .item-headline {
+  color: rgba(255,255,255,0.88) !important;
+}
+a:hover { color: rgba(140, 180, 255, 0.95) !important; }
+
+/* 顶部导航稍微暗一点 - 已在下方统一处理 */
+/* #nav, #page-header { */
+/*   background: rgba(10, 14, 28, 0.72) !important; */
+/*   backdrop-filter: blur(10px); */
+/* } */
+
+/* 减少动态偏好：只保留暗色，不显示 canvas */
+@media (prefers-reduced-motion: reduce) {
+  #particle-canvas { display: none !important; }
+}
+/* ==== 到这里结束：暗色整体风格 + 可交互粒子连线背景 ==== */

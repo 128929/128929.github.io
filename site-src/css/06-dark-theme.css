@@ -1,0 +1,214 @@
+/* ==== 从这里开始：Butterfly 全站暗色适配兜底包（归档/列表/分页/时间线等） ==== */
+
+/* 0) 全局暗色变量（方便统一调） */
+:root{
+  --dark-bg: #131b33;
+  --dark-panel: rgba(28, 38, 68, 0.78);
+  --dark-panel-strong: rgba(18, 24, 44, 0.92);
+  --dark-border: rgba(255,255,255,0.10);
+  --dark-text: rgba(255,255,255,0.90);
+  --dark-muted: rgba(255,255,255,0.70);
+  --dark-hover: rgba(255,255,255,0.08);
+  --dark-accent: rgba(165,200,255,0.98);
+}
+
+/* 1) 全站基础背景/文字兜底 */
+html, body{
+  background: #0b1020 !important; /* 确保粒子背景可见 */
+  color: var(--dark-text) !important;
+}
+
+/* 2) 主容器/页面块：归档/分类/标签/文章/页面/列表页都兜底成暗色卡片 */
+#post, #page, .page, .post, .post-content,
+#recent-posts .recent-post-item,
+#archive, #archive-container, .archive,
+#tag, #tag-container, .tag,
+#category, #category-container, .category,
+#about, #friends, #link, #fcircle,
+#comments, .comments, .comment-wrap,
+.card-widget, #aside-content .card-widget,
+.layout > div:first-child {
+  background: rgba(28, 38, 68, 0.45) !important; /* 降低不透明度，让粒子透出来 */
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: var(--dark-text) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22) !important;
+  border-radius: 14px !important;
+  /* backdrop-filter: blur(10px); */
+  /* -webkit-backdrop-filter: blur(10px); */
+}
+
+/* 3) 归档/时间线/列表（你截图里“归档”那种） */
+.archive-list,
+.archive-list .archive-list-item,
+.archive-list .archive-list-item a,
+.timeline,
+.timeline-item,
+#archive .timeline,
+#archive .timeline-item {
+  color: var(--dark-text) !important;
+}
+.timeline::before,
+.timeline-item::before,
+.archive-list::before,
+.archive-list .archive-list-item::before {
+  background: rgba(165,200,255,0.35) !important;
+}
+.timeline-item .time,
+.archive-list .archive-list-date,
+.post-meta,
+.post-meta span,
+time {
+  color: var(--dark-muted) !important;
+}
+
+/* 4) 分割线/虚线/边界线（你截图里列表之间那种线） */
+hr,
+.card-widget hr,
+.recent-post-item hr,
+.archive-list hr,
+#archive hr,
+#post hr,
+#page hr,
+.post-content hr,
+.divider,
+.line,
+.dashed,
+.recent-post-item .content .separator {
+  border-color: var(--dark-border) !important;
+}
+
+/* 5) 链接/hover（列表标题、侧栏链接等） */
+a{ color: var(--dark-accent) !important; }
+a:hover{ color: rgba(255,186,120,0.95) !important; }
+
+/* 6) 分页/按钮/标签胶囊 */
+.pagination,
+.pagination .page-number,
+.pagination a,
+.btn,
+button,
+input[type="button"],
+input[type="submit"]{
+  background: rgba(0,0,0,0.18) !important;
+  color: var(--dark-text) !important;
+  border: 1px solid var(--dark-border) !important;
+}
+.pagination .current,
+.pagination a:hover,
+.btn:hover,
+button:hover{
+  background: rgba(165,200,255,0.16) !important;
+  border-color: rgba(165,200,255,0.42) !important;
+}
+
+/* 7) 输入框/搜索框/表单：避免出现白底 */
+input, textarea, select{
+  background: rgba(0,0,0,0.22) !important;
+  color: var(--dark-text) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}
+input::placeholder, textarea::placeholder{ color: rgba(255,255,255,0.45) !important; }
+
+/* 8) 表格/引用/代码块：暗色阅读更舒服 */
+table{
+  background: rgba(0,0,0,0.12) !important;
+  color: var(--dark-text) !important;
+}
+th, td{ border-color: rgba(255,255,255,0.10) !important; }
+
+blockquote{
+  background: rgba(0,0,0,0.18) !important;
+  border-left: 4px solid rgba(255,186,120,0.55) !important;
+  color: rgba(255,255,255,0.82) !important;
+}
+
+pre, code, .highlight{
+  background: rgba(0,0,0,0.22) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  color: rgba(255,255,255,0.88) !important;
+}
+
+/* 9) 顶部导航与下拉菜单（兜底，避免其他页面不生效） */
+/* #nav, #page-header{ */
+/*   background: rgba(10, 12, 18, 0.55) !important; */
+/*   backdrop-filter: blur(10px); */
+/*   -webkit-backdrop-filter: blur(10px); */
+/* } */
+#nav .menus_item_child,
+.menus_item_child{
+  background: var(--dark-panel-strong) !important;
+  border: 1px solid var(--dark-border) !important;
+}
+#nav .menus_item_child a:hover,
+.menus_item_child a:hover{
+  background: var(--dark-hover) !important;
+  color: rgba(255,186,120,0.95) !important;
+}
+
+/* 10) Footer 全站兜底（防止还有粉色/浅色残留） */
+#footer, #footer-wrap, #footer-bar, .footer, .footer-wrap{
+  background: rgba(10, 14, 26, 0.92) !important;
+  color: rgba(255,255,255,0.80) !important;
+  border-top: 1px solid var(--dark-border) !important;
+}
+#footer::before, #footer::after, #footer-wrap::before, #footer-wrap::after{
+  background: rgba(10, 14, 26, 0.92) !important;
+  opacity: 1 !important;
+}
+
+/* ==== 到这里结束：Butterfly 全站暗色适配兜底包 ==== */
+html[data-theme='dark'] {
+  --bg-base: #0B1220;
+  --bg-2: #111C2E;
+  --leaf-wine: #5B0D13;
+  --warm-copper: #C48A3A;
+  --text-1: rgba(235,240,255,.88);
+  --text-2: rgba(235,240,255,.62);
+  --stroke: rgba(255,255,255,.08);
+  --card-bg: rgba(17,28,46,.58);
+  --card-bg-2: rgba(17,28,46,.42);
+  --card-shadow: 0 14px 40px rgba(0,0,0,.45);
+  --card-glow: 0 0 0 1px rgba(255,255,255,.06), 0 10px 30px rgba(91,13,19,.22);
+}
+
+html[data-theme='dark'] body {
+  background: var(--bg-base) url('/img/autumn-forest.png') center/cover fixed no-repeat !important;
+  color: var(--text-1) !important;
+}
+
+html[data-theme='dark'] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60% 45% at 50% 35%, rgba(17,28,46,.20) 0%, rgba(11,18,32,.78) 70%),
+    linear-gradient(180deg, rgba(91,13,19,.55) 0%, rgba(11,18,32,.70) 45%, rgba(11,18,32,.78) 100%);
+}
+
+html[data-theme='dark'] #body-wrap,
+html[data-theme='dark'] #content-inner,
+html[data-theme='dark'] #page-header,
+html[data-theme='dark'] #aside-content,
+html[data-theme='dark'] #page,
+html[data-theme='dark'] #post,
+html[data-theme='dark'] main,
+html[data-theme='dark'] header,
+html[data-theme='dark'] footer {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme='dark'] .card-widget,
+html[data-theme='dark'] #recent-posts .recent-post-item,
+html[data-theme='dark'] #post,
+html[data-theme='dark'] #page {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--stroke) !important;
+  box-shadow: var(--card-shadow), var(--card-glow) !important;
+  /* /* backdrop-filter: blur(10px); */
+  /* -webkit-backdrop-filter: blur(10px); */
+  border-radius: 18px;
+}
+

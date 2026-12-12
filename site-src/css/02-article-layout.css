@@ -1,0 +1,253 @@
+/* --- 文章页左右互换（只在文章页生效） --- */
+.layout:has(#article-container) > #aside-content {
+  order: 2;
+  flex: 0 0 360px;
+  max-width: 360px;
+  width: 360px !important;
+}
+
+.layout:has(#article-container) > .post.post-layout,
+.layout:has(#article-container) > #main {
+  order: 1;
+  flex: 1 1 calc(100% - 360px);
+  min-width: 0;
+  width: calc(100% - 360px) !important;
+}
+
+.layout:has(#article-container) > div:first-child {
+  width: auto !important;
+}
+
+.layout:has(#article-container) { gap: 24px; }
+
+@media screen and (max-width: 900px) {
+  .layout:has(#article-container) > #aside-content,
+  .layout:has(#article-container) > .post.post-layout,
+  .layout:has(#article-container) > #main {
+    order: initial;
+    flex: none;
+    max-width: none;
+    width: auto !important;
+  }
+  .layout:has(#article-container) { gap: 0; }
+}
+
+/* 备用容器：当布局容器不是 .layout 时 */
+#content-inner:has(#article-container) > #aside-content,
+#content-outer:has(#article-container) > #aside-content,
+#page:has(#article-container) > #aside-content,
+#body-wrap:has(#article-container) .aside-content#aside-content {
+  order: 2;
+  flex: 0 0 360px;
+  max-width: 360px;
+  width: 360px !important;
+}
+
+#content-inner:has(#article-container) > .post.post-layout,
+#content-outer:has(#article-container) > .post.post-layout,
+#page:has(#article-container) > .post.post-layout,
+#body-wrap:has(#article-container) .post.post-layout {
+  order: 1;
+  flex: 1 1 calc(100% - 360px);
+  min-width: 0;
+  width: calc(100% - 360px) !important;
+}
+
+/* Fallback：不支持 :has 的浏览器，基于 .post.post-layout 特征 */
+.page #content-inner > .post.post-layout {
+  order: 1;
+  flex: 1 1 calc(100% - 360px);
+  min-width: 0;
+  width: calc(100% - 360px) !important;
+}
+.page #content-inner > #aside-content {
+  order: 2;
+  flex: 0 0 360px;
+  max-width: 360px;
+  width: 360px !important;
+}
+@media screen and (max-width: 900px) {
+  .page #content-inner > .post.post-layout,
+  .page #content-inner > #aside-content {
+    order: initial;
+    flex: none;
+    max-width: none;
+    width: auto !important;
+  }
+}
+
+#recent-posts .recent-post-item > .recent-post-info > .article-title { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+#recent-posts .recent-post-item > .recent-post-info > .content { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 3; }
+.article-sort-item-title { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 2; }
+#post-info .post-title { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 2; }
+.site-data > a .headline { font-weight: 600; letter-spacing: .02em; }
+.avatar-img { transition: transform .6s ease; }
+.avatar-img:hover { transform: scale(1.06); }
+.layout > div:first-child:not(.nc) { transition: box-shadow .3s ease, transform .3s ease; }
+.layout > div:first-child:not(.nc):hover { box-shadow: var(--card-hover-box-shadow); transform: translateZ(0); }
+#aside-content #card-toc .toc-content .toc a {
+  color: #3370ff;
+  text-decoration: none;
+}
+#aside-content #card-toc .toc-content .toc a:hover {
+  color: #2c63e6;
+}
+#aside-content #card-toc .toc-content .toc .toc-link.active {
+  font-weight: 700;
+}
+#aside-content #card-toc {
+  position: sticky;
+  top: 96px;
+  z-index: 2;
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+}
+/* 目录内容更紧凑 */
+#aside-content #card-toc .toc-content {
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+#aside-content #card-toc .toc-content .toc li { margin: 6px 0; }
+#aside-content .card-recent-post {
+  position: sticky;
+  top: 120px;
+  z-index: 1;
+}
+/* 仅当文章页存在时，对 aside 启用 sticky */
+.layout .post ~ #aside-content #card-toc { position: sticky; top: 96px; z-index: 2; max-height: calc(100vh - 140px); overflow: auto; }
+.layout .post ~ #aside-content .card-recent-post { position: sticky; top: 120px; z-index: 1; }
+@media (min-width: 901px) {
+  .layout { display: flex; }
+  .layout > .post { order: 2; }
+  .layout > #aside-content { order: 1; }
+}
+@media (max-width: 900px) {
+  #aside-content { display: none; }
+}
+
+/* 文章页：右侧侧栏整体 sticky，并允许独立滚动与阻断滚动链 */
+@media (min-width: 901px) {
+  .layout:has(#article-container) > #aside-content {
+    position: sticky;
+    top: 96px;
+    height: calc(100vh - 120px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+/* Fallback：不支持 :has 的浏览器，仅在文章页结构下启用 sticky */
+@media (min-width: 901px) {
+  .page #content-inner > .post.post-layout ~ #aside-content {
+    position: sticky;
+    top: 96px;
+    height: calc(100vh - 120px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+#read-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(0,0,0,0.08);
+  z-index: 9999;
+}
+#read-progress .bar {
+  width: 0%;
+  height: 100%;
+  background: #3370ff;
+  transition: width .1s linear;
+}
+#read-progress .pct {
+  position: fixed;
+  right: 12px;
+  top: 6px;
+  font-size: 12px;
+  color: #646a73;
+  z-index: 10000;
+}
+/* ------------------------------
+   文章页左右互换（正文左、侧栏右）
+   仅在文章页生效：当容器中存在 article.post 时应用
+   不修改 DOM，仅通过 flex + order 控制
+   移动端恢复默认堆叠
+-------------------------------- */
+@media (min-width: 901px) {
+  /* 保证父容器启用 flex（Butterfly 常见：#content-inner 或 .layout） */
+  #content-inner.layout { display: flex; }
+  #content-outer.layout { display: flex; }
+
+  /* 主体正文置左：更高选择器并使用 !important，覆盖旧的自定义顺序 */
+  #content-inner.layout > article.post { order: 1 !important; }
+  #content-outer.layout > article.post { order: 1 !important; }
+  .layout > article.post { order: 1 !important; }
+
+  /* 侧栏置右：仅在同级存在 article.post 时应用（使用 ~ 同级选择器保证仅文章页触发） */
+  #content-inner.layout > article.post ~ #aside-content { order: 2 !important; }
+  #content-outer.layout > article.post ~ #aside-content { order: 2 !important; }
+  .layout > article.post ~ #aside-content { order: 2 !important; }
+}
+
+/* 移动端（<900px）：恢复默认堆叠，不强制左右两栏 */
+@media (max-width: 900px) {
+  #content-inner.layout > article.post,
+  #content-inner.layout > article.post ~ #aside-content,
+  #content-outer.layout > article.post,
+  #content-outer.layout > article.post ~ #aside-content,
+  .layout > article.post,
+  .layout > article.post ~ #aside-content { order: initial !important; }
+}
+/* ==== 从这里开始：文章页右侧仅“目录 + 紧随其后的第一张卡片”跟随（sticky）且各自可滚动 ==== */ 
+/* 说明： 
+   - 仅文章页生效：通过 js/custom.js 在文章页给 #aside-content 添加 sticky-scope 类 
+   - 不使用 :has()，避免兼容问题 
+   - 只让 #card-toc 与 #card-toc + .card-widget 两块 sticky，其他卡片不跟随 
+   - 两块各自 overflow: auto，鼠标滚轮只滚它们自身 
+   - 移动端自动恢复 position: static; overflow: visible 
+ */ 
+
+/* 桌面端：两块 sticky + 独立滚动容器，不改变侧栏宽度与其他卡片 */ 
+@media (min-width: 901px) { 
+  /* 基础 top 偏移由 JS 写入 CSS 变量 --aside-sticky-top（默认 96px） */ 
+  #aside-content.sticky-scope { --aside-sticky-top: 96px; } 
+
+  /* 目录卡片固定在上方 */ 
+  #aside-content.sticky-scope #card-toc { 
+    position: sticky; 
+    top: var(--aside-sticky-top); 
+    z-index: 10; 
+  } 
+  /* 目录内容稍微紧凑且限高，独立滚动 */ 
+  #aside-content.sticky-scope #card-toc .toc-content { 
+    max-height: calc(100vh - (var(--aside-sticky-top) + 160px)); 
+    overflow: auto; 
+    font-size: 0.92em; 
+    line-height: 1.45; 
+  } 
+  #aside-content.sticky-scope #card-toc .toc-content .toc li { margin: 6px 0; } 
+
+  /* 目录下第一张卡片固定在目录下方，避免重叠（top = aside-top + 目录卡片高度） */ 
+  #aside-content.sticky-scope #card-toc + .card-widget { 
+    position: sticky; 
+    top: calc(var(--aside-sticky-top) + var(--toc-height, 120px)); 
+    z-index: 9; 
+    max-height: calc(100vh - (var(--aside-sticky-top) + var(--toc-height, 120px))); 
+    overflow: auto; 
+    overscroll-behavior: contain; /* 鼠标滚轮只滚这块，不影响正文 */ 
+  } 
+} 
+
+/* 移动端：取消 sticky/滚动容器，保持原本堆叠 */ 
+@media (max-width: 900px) { 
+  #aside-content.sticky-scope #card-toc, 
+  #aside-content.sticky-scope #card-toc + .card-widget { 
+    position: static; 
+    top: auto; 
+    max-height: none; 
+    overflow: visible; 
+  } 
+} 
+/* ==== 到这里结束：文章页右侧仅“目录 + 第一张卡片”跟随 ==== */ 

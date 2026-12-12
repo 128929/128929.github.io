@@ -1,0 +1,179 @@
+/* ==== 从这里开始：取消“目录后第一张卡片（如 最新文章）”的 sticky 跟随 ==== */
+/* Modified per e:\Study(myself)\自己做的\博客\修改的建议.txt suggestion #1 */
+/* 仅在文章页 sticky-scope 作用域内生效 */
+@media (min-width: 901px) {
+  /* 覆盖之前的规则：让 #card-toc 后面的第一张卡片恢复普通布局 */
+  #aside-content.sticky-scope #card-toc + .card-widget {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+  }
+}
+/* ==== 到这里结束：取消“目录后第一张卡片”sticky ==== */
+
+/* ==== 从这里开始：暗色整体提亮（覆盖上一版暗色参数） ==== */
+/* Modified per e:\Study(myself)\自己做的\博客\修改的建议.txt suggestion #2 */
+/* 说明：只做颜色提亮，不改布局、不改 JS、不影响粒子 canvas */
+
+/* 背景整体提亮 */
+html, body {
+  background: #0b1020 !important; /* 确保粒子背景可见 */
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+/* 卡片更亮一点、更通透一点 */
+.card-widget,
+#post,
+#page,
+#recent-posts .recent-post-item,
+.layout > div:first-child,
+#aside-content .card-widget {
+  background: rgba(28, 38, 68, 0.78) !important; /* 提亮 */
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22) !important;
+}
+
+/* 次要文字提亮（日期/描述等） */
+#aside-content,
+#post,
+#page,
+#recent-posts,
+.post-meta,
+.post-meta span,
+time,
+.card-widget .item-content,
+.card-widget .recent-post-info,
+.card-widget .recent-post-info time {
+  color: rgba(255,255,255,0.72) !important;
+}
+
+/* 分割线/边框更柔和 */
+hr,
+.card-widget hr,
+#aside-content .card-widget hr {
+  border-color: rgba(255,255,255,0.10) !important;
+}
+
+/* 顶部导航也提亮一点 */
+#nav, #page-header {
+  background: #12182c !important; /* 纯色背景，防止透明导致的视觉干扰 */
+  z-index: 1000 !important; /* 确保层级最高 */
+}
+
+/* 链接颜色稍亮一点 */
+a, .site-title, .post-title, .card-widget .item-headline {
+  color: rgba(255,255,255,0.92) !important;
+}
+a:hover { color: rgba(165, 200, 255, 0.98) !important; }
+/* ==== 到这里结束：暗色整体提亮 ==== */
+/* ==== 从这里开始：修复导航“列表”等下拉菜单颜色（暗色风格） ==== */
+
+/* 下拉容器（Butterfly 常用选择器：menus_item_child） */
+#nav .menus_item_child,
+#nav .menus_item_child li,
+#nav .menus_item_child a,
+#nav .menus_item_child::before,
+#nav .menus_item_child::after,
+.menus_item_child,
+.menus_item_child li,
+.menus_item_child a {
+  color: rgba(255,255,255,0.88) !important;
+}
+
+/* 下拉面板背景/边框/阴影 */
+#nav .menus_item_child,
+.menus_item_child {
+  background: rgba(18, 24, 44, 0.92) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 下拉项 hover */
+#nav .menus_item_child a:hover,
+.menus_item_child a:hover {
+  background: rgba(255,255,255,0.08) !important;
+  color: rgba(165,200,255,0.98) !important;
+}
+
+/* 如果主题给下拉项加了分割线/边框，统一变暗 */
+#nav .menus_item_child li,
+.menus_item_child li {
+  border-color: rgba(255,255,255,0.10) !important;
+}
+
+/* 有些主题用 ul::before 做小三角，也一起变暗 */
+#nav .menus_item_child:before,
+  #nav .menus_item_child:after,
+  .menus_item_child:before,
+  .menus_item_child:after {
+    border-bottom-color: rgba(18, 24, 44, 0.92) !important;
+    border-top-color: rgba(18, 24, 44, 0.92) !important;
+  }
+
+  /* ==== 到这里结束：修复导航下拉菜单颜色 ==== */
+/* ==== 从这里开始：右侧侧边栏全部取消跟随（禁用 sticky/fixed） ==== */
+@media (min-width: 901px) {
+  #aside-content.sticky-scope #card-toc,
+  #aside-content.sticky-scope #card-toc + .card-widget,
+  #aside-content.sticky-scope .card-widget {
+    position: static !important;
+    top: auto !important;
+  bottom: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  }
+}
+/* ==== 到这里结束：右侧侧边栏全部取消跟随 ==== */
+/* ==== 从这里开始：分类页底部白色区域改暗色（兜底覆盖） ==== */
+
+/* 分类页：常见白底容器兜底变暗（兼容 Butterfly 不同结构） */
+body.page-categories #post,
+body.page-categories #page,
+body.page-categories .page,
+body.page-categories .category-lists,
+body.page-categories .category-lists .category-list,
+body.page-categories .category-lists .category-list-item,
+body.page-categories .category-lists .category-list-count,
+body.page-categories .category-lists .category-list-link,
+body.page-categories #comments,
+body.page-categories .comments,
+body.page-categories .comment-wrap,
+body.page-categories .tk-comments,
+body.page-categories .artalk,
+body.page-categories .artalk * {
+  background: rgba(28, 38, 68, 0.78) !important;
+  color: rgba(255,255,255,0.86) !important;
+}
+
+/* 分类页：把白色输入框/面板也压暗一点（如果有） */
+body.page-categories input,
+body.page-categories textarea,
+body.page-categories select {
+  background: rgba(0,0,0,0.22) !important;
+  color: rgba(255,255,255,0.90) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}
+
+/* 分类页：卡片统一边框与阴影 */
+body.page-categories #post,
+body.page-categories #page,
+body.page-categories #comments,
+body.page-categories .comments,
+body.page-categories .comment-wrap,
+body.page-categories .tk-comments,
+body.page-categories .artalk {
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22) !important;
+  border-radius: 14px !important;
+}
+
+/* ==== 到这里结束：分类页底部白色区域改暗色 ==== */
+
+/* ==== 从这里开始：隐藏旧粒子 canvas（如果存在） ==== */
+/* #particle-canvas { display: none !important; } */
+/* ==== 到这里结束：隐藏旧粒子 canvas ==== */
