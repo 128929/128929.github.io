@@ -1,3 +1,6 @@
+// 维护索引：主题入口、导航/侧栏、代码工具、图库、滚动与目录、
+// 主题切换、文章辅助功能，以及页面初始化和动态资源加载。
+// 与 utils.js、custom.js、toc-observer.js 及 PJAX 生命周期共同工作。
 document.addEventListener('DOMContentLoaded', () => {
   let headerContentWidth, $nav
   let mobileSidebarOpen = false

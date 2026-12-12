@@ -46,3 +46,8 @@ coverage/
 # Hexo specific
 .deploy*/
 .db
+
+# Cypress generated artifacts (existing historical screenshots stay tracked)
+/cypress/screenshots/
+/cypress/videos/
+/cypress/downloads/
