@@ -1,6 +1,6 @@
 /* ==== 从这里开始：动态粒子背景（数量对应文章总数） ==== */
 ;(function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   // 防止重复初始化
   if (document.getElementById('particle-canvas-dynamic')) return
@@ -12,9 +12,14 @@
     'position:fixed', 'inset:0', 'width:100vw', 'height:100vh',
     'z-index:0', 'pointer-events:none'
   ].join(';')
-  document.body.insertBefore(canvas, document.body.firstChild)
-
+  canvas.setAttribute('aria-hidden', 'true')
   var ctx = canvas.getContext('2d', { alpha: true })
+  if (!ctx) return
+
+  // Mount above the wrapper's background, below its content.
+  var host = document.getElementById('body-wrap') || document.body
+  if (host.id === 'body-wrap') host.classList.add('has-particle-background')
+  host.insertBefore(canvas, host.firstChild)
   var dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1))
   var w = 0, h = 0, raf = 0
   var ps = []
@@ -152,8 +157,10 @@
     ctx.fillStyle = C.dot
     for (var i = 0; i < ps.length; i++) {
       var p = ps[i]
-      p.x += p.vx
-      p.y += p.vy
+      if (!reducedMotion) {
+        p.x += p.vx
+        p.y += p.vy
+      }
 
       // 边界反弹
       if (p.x < 0) { p.x = 0; p.vx *= -1 }
@@ -166,7 +173,7 @@
       ctx.fill()
     }
 
-    raf = requestAnimationFrame(step)
+    if (!reducedMotion) raf = requestAnimationFrame(step)
   }
 
   // 事件监听
@@ -176,6 +183,7 @@
     mouse.active = active
   }
 
+  if (!reducedMotion) {
   window.addEventListener('mousemove', function (e) { setMouse(e.clientX, e.clientY, true) })
   window.addEventListener('mouseleave', function () { setMouse(-9999, -9999, false) })
   
@@ -187,11 +195,15 @@
     if(e.touches[0]) setMouse(e.touches[0].clientX, e.touches[0].clientY, true)
   }, {passive: true})
   window.addEventListener('touchend', function(){ setMouse(-9999, -9999, false) })
+  }
 
   var timer = 0
   window.addEventListener('resize', function () {
     clearTimeout(timer)
-    timer = setTimeout(resize, 200)
+    timer = setTimeout(function () {
+      resize()
+      if (reducedMotion) step()
+    }, 200)
   })
 
   function start() {

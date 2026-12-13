@@ -25,7 +25,7 @@ function harness({ count = 4, width = 1200, height = 800, dpr = 3, reduced = fal
     readyState: 'complete',
     getElementById: id => canvas?.id === id ? canvas : null,
     querySelector: () => count === null ? null : { innerText: String(count) },
-    createElement: () => ({ style: {}, getContext: () => ctx }),
+    createElement: () => ({ style: {}, setAttribute() {}, getContext: () => ctx }),
     body: { firstChild: null, insertBefore(el) { canvas = el } }
   }
   const sandbox = {
@@ -85,9 +85,15 @@ test('missing or invalid article count falls back to 50', () => {
   }
 })
 
-test('reduced motion does not create a canvas or animation loop', () => {
+test('reduced motion preserves a static canvas without animation or mouse listeners', () => {
   const h = harness({ reduced: true })
   h.run(); h.flushTimers()
-  assert.equal(h.canvas, undefined)
+  assert.equal(h.canvas.id, 'particle-canvas-dynamic')
+  assert.equal(h.drawing.arcs.length, 4)
+  assert.equal(h.frames.size, 0)
+  assert.equal(h.events.has('mousemove'), false)
+  h.window.innerWidth = 800
+  h.emit('resize'); h.flushTimers()
+  assert.equal(h.canvas.width, 1600)
   assert.equal(h.frames.size, 0)
 })
