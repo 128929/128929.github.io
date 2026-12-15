@@ -1,5 +1,6 @@
 # Preserve exact byte sequences, including existing mixed line endings.
 /js/custom.js -text
+/custom/js/section-particles.js -text
 /css/custom.css -text
 /site-src/js/** -text
 /site-src/css/** -text

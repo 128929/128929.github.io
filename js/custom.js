@@ -419,14 +419,14 @@ document.addEventListener('DOMContentLoaded', function () {
   // 获取文章数量
   function getPostCount() {
     // 尝试从侧边栏获取
-    var el = document.querySelector('.site-data .length-num') || 
+    var el = document.querySelector('.site-data .length-num') ||
              document.querySelector('.site-data a[href*="archives"] .length-num')
     if (el) {
       var num = parseInt(el.innerText.trim(), 10)
       if (!isNaN(num) && num > 0) return num
     }
     // 默认回退值（如果没找到 DOM）
-    return 50 
+    return 50
   }
 
   function isMobile() { return window.innerWidth <= 900 }
@@ -435,11 +435,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var mobile = isMobile()
     // 获取真实文章数量
     var count = getPostCount()
-    
+
     // 如果文章数量太少（比如小于15），为了避免背景太空，可以设置一个倍数，或者就保持真实数量
     // 用户要求“对应上”，所以这里优先用真实数量。
     // 但为了不让屏幕太黑，如果数量很少，我们会自动增加连线距离和粒子大小
-    
+
     // 动态调整连线距离：粒子越少，连线距离越长，确保能连起来
     // 屏幕面积 / 粒子数 = 每个粒子占据的平均面积
     // 连线距离应该略大于平均间距
@@ -495,7 +495,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  function step() {
+  var enabled = true, lastFrame = 0
+  function step(now) {
+    if (!enabled) return
+    if (now && now - lastFrame < 32) {
+      raf = requestAnimationFrame(step)
+      return
+    }
+    lastFrame = now || 0
     ctx.clearRect(0, 0, w, h)
 
     // 绘制背景微光（可选）
@@ -577,12 +584,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!reducedMotion) {
   window.addEventListener('mousemove', function (e) { setMouse(e.clientX, e.clientY, true) })
   window.addEventListener('mouseleave', function () { setMouse(-9999, -9999, false) })
-  
+
   // 触摸支持
-  window.addEventListener('touchstart', function(e){ 
+  window.addEventListener('touchstart', function(e){
     if(e.touches[0]) setMouse(e.touches[0].clientX, e.touches[0].clientY, true)
   }, {passive: true})
-  window.addEventListener('touchmove', function(e){ 
+  window.addEventListener('touchmove', function(e){
     if(e.touches[0]) setMouse(e.touches[0].clientX, e.touches[0].clientY, true)
   }, {passive: true})
   window.addEventListener('touchend', function(){ setMouse(-9999, -9999, false) })
@@ -601,6 +608,27 @@ document.addEventListener('DOMContentLoaded', function () {
     resize()
     cancelAnimationFrame(raf)
     step()
+  }
+
+  var covered = false
+  function syncDrawing() {
+    var next = !covered && !document.hidden && !document.documentElement.classList.contains('no-stars')
+    if (enabled === next) return
+    enabled = next
+    cancelAnimationFrame(raf)
+    if (enabled && w) step()
+  }
+  if (document.documentElement) {
+    syncDrawing()
+    window.addEventListener('forest-prefs', syncDrawing)
+    document.addEventListener('visibilitychange', syncDrawing)
+    var cover = document.querySelector('#page-header.full_page')
+    if (cover && window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        covered = entries[0].intersectionRect.height >= window.innerHeight - 2
+        syncDrawing()
+      }, {threshold: [0, 0.99, 1]}).observe(cover)
+    }
   }
 
   // 确保 DOM 加载后能获取到文章数量
@@ -708,4 +736,21 @@ try { if (window.btf && typeof btf.getScript === 'function') btf.getScript('/js/
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   document.addEventListener('pjax:complete', init);
+})()
+
+// Legacy Butterfly pages share the same navigation and controls as standalone pages.
+;(function () {
+  if (document.querySelector('script[src^="/custom/js/shell.js"]')) return
+  for (const name of ['autumn','forest']) {
+    const css=document.createElement('link')
+    css.rel='stylesheet'
+    css.href='/custom/css/'+name+'.css?v=13'
+    document.head.append(css)
+  }
+  for (const name of ['shell','widgets']) {
+    const script=document.createElement('script')
+    script.async=false
+    script.src='/custom/js/'+name+'.js?v=13'
+    document.head.append(script)
+  }
 })()

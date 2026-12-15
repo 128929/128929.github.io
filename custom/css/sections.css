@@ -1,0 +1,28 @@
+body.hub-page{line-height:1.8}
+.hub-page :is(#content-inner,#page-header,.section-footer){position:relative}
+.hub-page #page-header{z-index:1}
+.hub-page .hub-actions a{color:var(--peach)!important}
+.hub-page a{color:var(--peach);text-decoration:none}
+.hub-page a:hover{text-decoration:underline}
+.section-footer{text-align:center;padding:0 12px 32px;color:var(--muted)}
+.hub-page h2{font-size:clamp(19px,2vw,26px);margin:1em 0 .4em}
+.hub-page .landscape{position:relative;display:block;overflow:hidden;border-radius:16px}
+.landscape img{display:block;width:100%;height:clamp(230px,40vw,440px);object-fit:cover;transition:transform .5s}
+.landscape span{position:absolute;bottom:0;left:0;right:0;padding:55px 22px 20px;color:#ffdcac;background:linear-gradient(transparent,#101728d9);font-size:20px}
+.full-image img{height:auto}
+@media(prefers-reduced-motion:no-preference){.landscape:not(.full-image):hover img{transform:scale(1.035)}}
+.record{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(16px,4vw,44px);border-bottom:1px solid var(--line);padding-bottom:28px}
+.record img{border-radius:50%;width:min(190px,60vw);height:auto;margin:auto;box-shadow:0 10px 26px #03061240}
+.record>div{flex:1 1 320px;min-width:0}
+.record h2{font:bold 32px Georgia,serif;margin:8px 0}
+.record p,.milestones p{margin:5px 0 15px;color:var(--muted)}
+.record audio{width:100%;max-width:560px;display:block}
+.record small,.milestones time{color:var(--peach);letter-spacing:.1em}
+.milestones{margin:8px auto;padding-left:20px;list-style:none;max-width:740px}
+.milestones li{border-left:1px solid var(--line);padding:0 0 24px 25px;position:relative}
+.milestones li:before{content:'';position:absolute;left:-5px;top:10px;width:9px;height:9px;background:var(--peach);border-radius:50%;box-shadow:0 0 0 5px #f5b17122}
+.milestones h2{margin:6px 0;font-size:20px}
+.tag-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.tag-list a{display:flex;justify-content:space-between;padding:12px 18px;border-radius:12px;border:1px solid var(--line)}
+.hub-page .topics button{font:inherit;padding:6px 14px}
+.hub-page .hub-card{overflow-wrap:anywhere}

@@ -1,11 +1,13 @@
 {
+  "custom/js/section-particles.js": ["site-src/js/04-particles.js"],
   "js/custom.js": [
     "site-src/js/01-page-init.js",
     "site-src/js/02-site-runtime.js",
     "site-src/js/03-article-aside.js",
     "site-src/js/04-particles.js",
     "site-src/js/05-navigation.js",
-    "site-src/js/06-personal-navigation.js"
+    "site-src/js/06-personal-navigation.js",
+    "site-src/js/07-forest-shell.js"
   ],
   "css/custom.css": [
     "site-src/css/01-base.css",

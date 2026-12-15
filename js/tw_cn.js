@@ -4,7 +4,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const targetEncodingCookie = 'translate-chn-cht'
 
   let currentEncoding = defaultEncoding
-  let targetEncoding = Number(btf.saveToLocal.get(targetEncodingCookie)) || defaultEncoding
+  const storage = window.btf?.saveToLocal || {
+    get(key) {
+      try {
+        const entry = JSON.parse(localStorage.getItem(key))
+        return entry?.expiry > Date.now() ? entry.value : null
+      } catch { return null }
+    },
+    set(key, value, days) {
+      try { localStorage.setItem(key, JSON.stringify({value, expiry: Date.now()+days*86400000})) } catch {}
+    }
+  }
+  let targetEncoding = Number(storage.get(targetEncodingCookie)) || defaultEncoding
   const translateButtonObject = document.getElementById('translateLink')
   const isSnackbar = snackbarData !== undefined
 
@@ -60,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
       translateButtonObject.textContent = msgToSimplifiedChinese
       isSnackbar && btf.snackbarShow(snackbarData.chs_to_cht)
     }
-    btf.saveToLocal.set(targetEncodingCookie, targetEncoding, 2)
+    storage.set(targetEncodingCookie, targetEncoding, 2)
     setLang()
     translateBody()
   }
@@ -113,5 +124,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   translateInitialization()
-  btf.addGlobalFn('pjaxComplete', translateInitialization, 'translateInitialization')
+  window.btf?.addGlobalFn?.('pjaxComplete', translateInitialization, 'translateInitialization')
 })

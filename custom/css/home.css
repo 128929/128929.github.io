@@ -1,0 +1,33 @@
+/* Homepage only: preserve Butterfly's header, particle layer and responsive layout. */
+#page-header.full_page #site-info { top: 48%; transform: translateY(-50%); filter: drop-shadow(0 3px 12px #200d12aa); }
+#page-header.full_page #site-info #site-title {
+  font: bold clamp(44px, 5.3vw, 80px)/1.2 Georgia, serif !important;
+  letter-spacing: -.025em;
+  background: linear-gradient(115deg,#fff0cf 20%,#ffac89 78%) text !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+.autumn-mark { display:flex; align-items:center; justify-content:center; gap:14px; color:#ffc290; margin:13px auto; }
+.autumn-mark svg { width:21px; height:21px; transform:rotate(15deg); }
+.autumn-mark::before, .autumn-mark::after { content:''; width:70px; height:1px; background:linear-gradient(90deg,transparent,#ffd4a5); }
+.autumn-mark::after { transform:rotate(180deg); }
+#site-info .home-motto {
+  margin: 0;
+  text-align: center;
+  color: #fff2de;
+  font-size: clamp(15px, 1.3vw, 20px);
+  line-height: 1.6;
+  letter-spacing: .25em;
+  text-indent: .25em;
+  text-shadow: 0 1px 5px #230d10;
+}
+#recent-posts .tutu-quick-access { background:transparent; border:0; padding:0; }
+#recent-posts .tutu-quick-access :is(h2,p) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#recent-posts .tutu-quick-grid a, #recent-posts .home-notes { background:rgba(13,22,40,.75); backdrop-filter:blur(8px); border-radius:12px; border:1px solid #aecaff24; }
+#recent-posts .tutu-quick-grid a:hover { border-color:#ffbd88aa; transform:translateY(-3px); }
+#recent-posts .tutu-quick-grid strong { color:#ffd4b1; }
+#recent-posts .home-notes { padding:22px 26px; margin-top:20px; }
+#recent-posts .home-notes h2 { margin:0 0 10px; color:#ffe0c1; font-size:19px; }
+#recent-posts .home-notes a { display:flex; justify-content:space-between; gap:12px; padding:10px 0; color:#deeaff; border-top:1px solid #ffffff14; }
+#recent-posts .home-notes a:hover, #recent-posts .home-notes a:last-child, #aside-content .card-custom a { color:#ffbd88; }
+@media(min-width:1100px){ #recent-posts .tutu-quick-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }

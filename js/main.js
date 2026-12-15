@@ -871,7 +871,7 @@ document.addEventListener('DOMContentLoaded', () => {
     var appleIcon = document.querySelector('link[rel="apple-touch-icon"]')
     if (appleIcon) appleIcon.setAttribute('href', '/img/butterfly-icon.png')
     var avatarLazy = document.querySelector('#sidebar-menus .avatar-img img')
-    if (avatarLazy) {
+    if (avatarLazy && GLOBAL_CONFIG.islazyloadPlugin) {
       avatarLazy.setAttribute('data-lazy-src', '/img/butterfly-icon.png')
       avatarLazy.setAttribute('src', '/img/loading.gif')
     }
