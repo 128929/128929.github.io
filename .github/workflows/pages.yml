@@ -1,0 +1,84 @@
+name: Test and publish website
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    name: Check and package static website
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      homepage: ${{ steps.digest.outputs.homepage }}
+      search: ${{ steps.digest.outputs.search }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify generated assets and local references
+        run: npm run check:static
+      - name: Run regression tests
+        run: npm run test:static
+      - name: Package public files
+        run: node scripts/prepare-pages.mjs "$RUNNER_TEMP/pages"
+      - name: Record content hashes
+        id: digest
+        run: |
+          cd "$RUNNER_TEMP/pages"
+          echo "homepage=$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "search=$(sha256sum custom/js/search-index.mjs | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Upload tested website
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    name: Deploy and verify GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish to Pages
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify the live site against the tested files
+        env:
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+          HOME_SHA: ${{ needs.check.outputs.homepage }}
+          SEARCH_SHA: ${{ needs.check.outputs.search }}
+        run: |
+          verify() {
+            curl -fsSL --max-time 15 "${PAGE_URL%/}/$1?rev=$GITHUB_SHA" -o "$RUNNER_TEMP/live" &&
+              echo "$2  $RUNNER_TEMP/live" | sha256sum --check --status
+          }
+          for attempt in {1..10}; do
+            if verify index.html "$HOME_SHA" && verify custom/js/search-index.mjs "$SEARCH_SHA"; then
+              echo "Verified homepage and search module at $PAGE_URL"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::The live files do not match the tested site."
+          exit 1

@@ -23,7 +23,19 @@
 
 `node scripts/check-static-site.mjs`：检查 Git 跟踪的 HTML 内直接声明的本地根路径 CSS/JS 文件是否存在。该检查不需要 npm 依赖，但不能替代浏览器测试。历史缺失项可能导致非零退出；应先记录基线，不应为了通过检查删除页面引用。动态加载、CDN、运行时行为不在覆盖范围内。
 
-部署以 GitHub Pages 实际设置为准；本次未确认 Pages 发布来源，不要直接用 dist/ 覆盖仓库根目录。历史修改说明见 IMPLEMENTATION_MAPPING.md 与 MODIFICATION_LOG.md。
+## GitHub Pages 自动发布
+
+[线上网站](https://128929.github.io/) · [构建和部署记录](https://github.com/128929/128929.github.io/actions/workflows/pages.yml)
+
+仓库的 Settings → Pages → Build and deployment → Source 使用 **GitHub Actions**。[工作流](.github/workflows/pages.yml) 使用 Node.js 24，无需安装 Vue 工程的依赖。
+
+- 推送到任意分支或向 `main` 提交拉取请求会检查静态资源、运行回归测试并打包。预览分支只运行检查。
+- 推送或合并到 `main` 后，检查通过才会把本次生成的文件包发布到 GitHub Pages。发布后会比对线上首页与搜索模块的 SHA-256。检查失败请先看 Actions 中失败的步骤。若发布后的比对失败，部署可能已生效。
+- 需要重新发布时，在 Actions → Test and publish website → Run workflow 中选择 `main`。回滚时在 `main` 上用 `git revert` 撤销对应的提交并推送，保留历史。
+
+提交前运行 `npm run check:static`、`npm run test:static`。使用 `node scripts/prepare-pages.mjs public` 可将站点打包到尚不存在的目录。打包器检查 Git 已跟踪的站点文件，包括刚用 `git add` 加入的资源。发布目录不包含测试、开发脚本、本地快捷方式或未列入公开目录的文章源文件。仓库本身是公开的，私人资料不应提交到 Git。
+
+新增栏目或静态资源类型时同步检查 [打包清单](scripts/prepare-pages.mjs)。更新公开内容时维护 `content/catalog.json`，再运行 `node scripts/build-sections.mjs --write` 并提交生成的页面。由外部文本文件渲染的文章可用 `bodyUrl` 指向本站公开正文。历史修改说明见 IMPLEMENTATION_MAPPING.md 与 MODIFICATION_LOG.md。
 
 ## 自定义 JS / CSS 模块化维护
 
@@ -35,7 +47,7 @@
 - 执行 `node scripts/build-static-assets.mjs --check` 验证 JS 语法及生成产物是否逐字节一致；执行 `npm run check:static` 额外检查静态 HTML 的根路径 CSS/JS 引用。
 - 不要单独在页面加载这些模块：它们是顺序拼接片段，而非独立 ES 模块。暂不去重、不调整 CSS 优先级或事件顺序。此设计无需安装 npm 依赖即可拼接（需要 Node.js）。
 
-本次拆分以旧生成文件为基准，保留完整字符序列、行尾及历史覆盖；浏览器实测与 Pages 部署确认仍需进行。
+本次拆分以旧生成文件为基准，保留完整字符序列、行尾及历史覆盖。
 
 ## 主题核心与回归保护
 
