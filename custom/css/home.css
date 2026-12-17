@@ -1,33 +1,137 @@
 /* Homepage only: preserve Butterfly's header, particle layer and responsive layout. */
 #page-header.full_page #site-info { top: 48%; transform: translateY(-50%); filter: drop-shadow(0 3px 12px #200d12aa); }
 #page-header.full_page #site-info #site-title {
-  font: bold clamp(44px, 5.3vw, 80px)/1.2 Georgia, serif !important;
+  font: bold clamp(34px, min(22px + 2.5vw, 8svh), 56px)/1.2 Georgia, serif !important;
   letter-spacing: -.025em;
   background: linear-gradient(115deg,#fff0cf 20%,#ffac89 78%) text !important;
   color: transparent !important;
   text-shadow: none !important;
 }
-.autumn-mark { display:flex; align-items:center; justify-content:center; gap:14px; color:#ffc290; margin:13px auto; }
-.autumn-mark svg { width:21px; height:21px; transform:rotate(15deg); }
-.autumn-mark::before, .autumn-mark::after { content:''; width:70px; height:1px; background:linear-gradient(90deg,transparent,#ffd4a5); }
+.autumn-mark { display:flex; align-items:center; justify-content:center; gap:10px; color:#ffc290; margin:10px auto; }
+.autumn-mark svg { width:16px; height:16px; transform:rotate(15deg); }
+.autumn-mark::before, .autumn-mark::after { content:''; width:48px; height:1px; background:linear-gradient(90deg,transparent,#ffd4a5); }
 .autumn-mark::after { transform:rotate(180deg); }
 #site-info .home-motto {
   margin: 0;
   text-align: center;
   color: #fff2de;
-  font-size: clamp(15px, 1.3vw, 20px);
+  font-size: clamp(14px, 1.2vw, 16px);
   line-height: 1.6;
-  letter-spacing: .25em;
-  text-indent: .25em;
-  text-shadow: 0 1px 5px #230d10;
+  letter-spacing: .1em;
+  text-indent: .1em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 4px #080810, 0 1px 14px #150512;
 }
 #recent-posts .tutu-quick-access { background:transparent; border:0; padding:0; }
 #recent-posts .tutu-quick-access :is(h2,p) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 #recent-posts .tutu-quick-grid a, #recent-posts .home-notes { background:rgba(13,22,40,.75); backdrop-filter:blur(8px); border-radius:12px; border:1px solid #aecaff24; }
 #recent-posts .tutu-quick-grid a:hover { border-color:#ffbd88aa; transform:translateY(-3px); }
 #recent-posts .tutu-quick-grid strong { color:#ffd4b1; }
-#recent-posts .home-notes { padding:22px 26px; margin-top:20px; }
+#recent-posts .home-notes { padding:20px 24px 12px; margin-top:20px; }
 #recent-posts .home-notes h2 { margin:0 0 10px; color:#ffe0c1; font-size:19px; }
-#recent-posts .home-notes a { display:flex; justify-content:space-between; gap:12px; padding:10px 0; color:#deeaff; border-top:1px solid #ffffff14; }
+#recent-posts .home-notes > a { display:flex; justify-content:space-between; gap:12px; padding:10px 0; color:#deeaff; border-top:1px solid #ffffff14; }
 #recent-posts .home-notes a:hover, #recent-posts .home-notes a:last-child, #aside-content .card-custom a { color:#ffbd88; }
 @media(min-width:1100px){ #recent-posts .tutu-quick-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+/* Make the entrance visible against both the night and morning gradients. */
+#site-info::before {
+  content:""; position:absolute; inset:-22% 0; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse 340px 154px at center,#140f1b61,transparent);
+}
+#page-header #explore-posts {
+  position:absolute; left:50%; transform:translateX(-50%); bottom:calc(24px + env(safe-area-inset-bottom));
+  display:flex; align-items:center; flex-direction:column; gap:6px; padding:6px 14px; z-index:2;
+  white-space:nowrap; color:#ffe2c5!important; text-shadow:0 1px 4px #130a12;
+  font:500 13px/1.55 system-ui,sans-serif; letter-spacing:.14em; text-decoration:none;
+}
+.morning #page-header #explore-posts {color:#3d2a1a!important;text-shadow:0 1px 5px #fff}
+#explore-posts svg {transition:transform .25s}
+#explore-posts:hover svg {transform:translateY(4px)}
+#content-inner {scroll-margin-top:64px}
+#home-feed {scroll-margin-top:84px}
+#content-inner a:focus-visible,#content-inner button:focus-visible,#explore-posts:focus-visible,#site-info a:focus-visible {
+  outline:2px solid #ffbe87; outline-offset:3px;
+}
+@media(prefers-reduced-motion:no-preference){html {scroll-behavior:smooth}}
+@media(max-height:500px){#page-header #explore-posts {bottom:6px;gap:0}}
+
+/* Article and notebook cards */
+#content-inner .recent-post-item .recent-post-info .article-title {font-size:clamp(18px,1.45vw,22px);font-weight:650;text-wrap:balance}
+#content-inner .recent-post-info .article-meta-wrap {display:flex;gap:0 6px;align-items:center;flex-wrap:wrap;font:13px/1.8 system-ui,sans-serif}
+#content-inner .recent-post-info :is(time,.reading-time) {color:var(--muted)!important;font:inherit}
+#content-inner .recent-post-info .content {text-wrap:pretty}
+#content-inner .recent-post-item .post_cover {overflow:hidden}
+#content-inner .recent-post-item .post_cover a {display:block;height:100%}
+#content-inner .recent-post-item .post_cover img {border-radius:0}
+#home-notes .notes-actions {border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:8px}
+#home-notes .notes-actions a {margin-left:auto}
+#content-inner #home-notes .notes-actions :is(a,button) {
+  display:flex;align-items:center;min-height:38px;font:14px/1.5 system-ui,sans-serif;
+  color:var(--peach)!important;background:none!important;border:none!important;box-shadow:none!important;padding:0;cursor:pointer;
+}
+#home-notes .notes-toggle::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 9px}
+#home-notes .notes-toggle[aria-expanded=true]::after {transform:rotate(225deg);margin-top:3px}
+#content-inner #home-notes > a {line-height:1.7;padding-block:12px;align-items:baseline;color:var(--peach)!important}
+#content-inner #home-notes > a:hover span {color:var(--peach)!important}
+
+/* Author, featured project and topics */
+#content-inner #aside-content .card-info {padding-top:30px!important}
+#content-inner #aside-content .card-info .avatar-img {display:block;animation:none!important;transform:none!important;width:76px;height:76px;border:2px solid #ffd2a577;box-sizing:border-box}
+#content-inner #aside-content .card-info .avatar-img img {width:100%;height:100%;transform:none}
+#content-inner #aside-content .card-info .site-data {margin:10px auto}
+#content-inner #aside-content .card-info #card-info-btn {margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+#aside-content .card-widget .item-headline {font-size:16px;font-weight:600;margin:0 0 12px;line-height:1.6}
+#aside-content .card-widget p {line-height:1.8;margin:10px 0 0;font-size:14px}
+#aside-content .home-project .project-scene {
+  display:grid;place-items:center;min-height:104px;overflow:hidden;border-radius:10px;
+  background:linear-gradient(115deg,#1d13267a,#1721368f),url('/img/autumn-forest.png') center 49%/cover;
+}
+#aside-content .project-scene span {font:bold 24px Georgia,serif;color:#ffe0c8!important;text-shadow:0 2px 10px #170c12}
+#aside-content .home-project .project-more {display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--peach)!important;margin-top:9px}
+#aside-content .topics button {font-size:13px;color:var(--muted)!important;border:1px solid var(--line)!important;background:transparent!important;border-radius:7px;line-height:1.6;padding:5px 9px;display:inline-flex;align-items:center;gap:6px}
+#aside-content .topics button:hover {color:var(--peach)!important;border-color:currentColor!important}
+#aside-content .topics button::before {content:"";width:6px;height:6px;border-radius:50%;background:#edaa73}
+#aside-content .topics button[data-topic=tools]::before {background:#78baee}
+#aside-content .topics button[data-topic=systems]::before {background:#6fcdbb}
+
+/* Slim mobile profile above the feed, followed by the remaining sidebar content. */
+@media(max-width:900px) {
+  #content-inner #aside-content .card-widget {margin:0!important}
+  #content-inner #aside-content .card-info {
+    order:-1;display:grid;grid-template-columns:46px 1fr auto;grid-template-rows:auto auto;
+    gap:0 10px;text-align:left;align-items:center;padding:12px 14px!important;
+  }
+  #content-inner #aside-content .card-info::before,#content-inner #aside-content .card-info .site-data {display:none}
+  #content-inner #aside-content .card-info .avatar-img {width:46px;height:46px;grid-row:1/3}
+  #content-inner #aside-content .card-info .author-info-name {font-size:16px;line-height:1.4}
+  #content-inner #aside-content .card-info .author-info-description {font-size:12px;line-height:1.5;grid-column:2;grid-row:2}
+  #content-inner #aside-content .card-info #card-info-btn {grid-column:3;grid-row:1/3;margin:0;padding:0;width:38px;height:38px}
+  #content-inner #aside-content .card-info #card-info-btn i {margin:0;font-size:17px}
+  #card-info-btn span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:540px) {
+  #content-inner .recent-post-info .article-meta-wrap {font-size:12px}
+  #content-inner #home-notes .notes-actions :is(a,button) {font-size:13px}
+  #content-inner #home-notes .notes-actions {gap:4px}
+  #recent-posts .recent-post-item .recent-post-info .content {line-height:1.7}
+}
+#body-wrap #footer {min-height:0!important;height:auto!important;padding:24px 4vw!important;border-radius:0!important}
+#footer .home-footer {position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 22px;max-width:1490px;margin:auto;font:13px/1.8 system-ui,sans-serif}
+#footer .home-footer nav {display:flex;gap:20px}
+#footer .home-footer a:hover {color:#ffbe87!important}
+@media(max-width:740px){#footer .home-footer {flex-direction:column;gap:5px}}
+
+/* Keep type crisp against light cards and preserve the whole illustration at tablet widths. */
+#content-inner :is(a,.item-headline,.article-title,.filters button) {text-shadow:none}
+.morning #content-inner :is(.recent-post-item,.card-widget,.tutu-quick-grid a) {box-shadow:0 5px 22px #6442270d!important}
+@media(min-width:541px) and (max-width:1110px) {
+  #content-inner #recent-posts .recent-post-items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #content-inner #recent-posts .recent-post-items .recent-post-item {margin:0!important;flex-direction:column!important;width:100%!important;justify-content:flex-start}
+  #content-inner #recent-posts .recent-post-items .recent-post-item .post_cover {order:-1;flex:0 0 auto!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;aspect-ratio:16/9}
+  #content-inner #recent-posts .recent-post-info {width:100%!important;padding:16px!important;box-sizing:border-box}
+  #content-inner #recent-posts .recent-post-info .article-meta-wrap {font-size:12px}
+}
+@media(max-width:540px) {
+  #content-inner #recent-posts .recent-post-items .recent-post-item .post_cover {flex:0 0 auto!important;height:auto!important;min-height:0!important;aspect-ratio:1.96}
+}

@@ -744,13 +744,13 @@ try { if (window.btf && typeof btf.getScript === 'function') btf.getScript('/js/
   for (const name of ['autumn','forest']) {
     const css=document.createElement('link')
     css.rel='stylesheet'
-    css.href='/custom/css/'+name+'.css?v=13'
+    css.href='/custom/css/'+name+'.css?v=19'
     document.head.append(css)
   }
   for (const name of ['shell','widgets']) {
     const script=document.createElement('script')
     script.async=false
-    script.src='/custom/js/'+name+'.js?v=13'
+    script.src='/custom/js/'+name+'.js?v=17'
     document.head.append(script)
   }
 })()

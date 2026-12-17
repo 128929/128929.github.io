@@ -11,14 +11,14 @@ function page(route,title,content){
 <link rel="canonical" href="https://128929.github.io/${route}/">
 <link rel="icon" href="/img/favicon.ico">
 <link rel="stylesheet" href="/custom/css/content-hub.css">
-<link rel="stylesheet" href="/custom/css/autumn.css?v=13">
-<link rel="stylesheet" href="/custom/css/forest.css?v=15">
+<link rel="stylesheet" href="/custom/css/autumn.css?v=19">
+<link rel="stylesheet" href="/custom/css/forest.css?v=19">
 <link rel="stylesheet" href="/custom/css/sections.css">
 <script>const GLOBAL_CONFIG={translate:{defaultEncoding:2,translateDelay:0,msgToTraditionalChinese:'繁',msgToSimplifiedChinese:'简'}};</script>
 <script defer src="/js/tw_cn.js?v=15"></script>
 <script defer src="/custom/js/section-particles.js"></script>
-<script defer src="/custom/js/shell.js?v=15"></script>
-<script defer src="/custom/js/widgets.js?v=15"></script>
+<script defer src="/custom/js/shell.js?v=17"></script>
+<script defer src="/custom/js/widgets.js?v=17"></script>
 </head><body class="hub-page">
 <header id="page-header" class="not-home-page"><div id="page-site-info"><h1>${title}</h1></div></header>
 <noscript><a href="/">首页</a> · <a href="/archives/">文章与笔记</a></noscript>
@@ -48,7 +48,7 @@ ${catalog.filter(x=>x.category===category).map(card).join('\n')}
 page('tags','标签索引',`<div class="topics live-tags" aria-label="按主题搜索"></div>
 <div class="tag-list">${categories.map(c=>`<a href="/search/?q=${encodeURIComponent(c)}">${esc(c)} <small>${catalog.filter(x=>x.category===c).length}</small></a>`).join('\n')}</div>
 <div class="hub-actions"><a href="/archives/">浏览全部文章与笔记 →</a></div>`)
-page('about','关于我',`<section class="tutu-bio"><img src="/img/butterfly-icon.png" alt="tutu" width="108" height="108">
+page('about','关于我',`<section class="tutu-bio"><img src="/img/tutu.svg" alt="tutu" width="108" height="108">
 <div><h2>你好，我是 tutu。</h2><p>我喜欢研究机器人是如何运动的，也喜欢把日常用得到的工具搭在自己的 NAS 上。</p>
 <p>这里有从 MCU 到机器人控制的学习笔记，也有我折腾 Linux、配置开发环境时留下的记录。</p>
 <div class="hub-actions"><a href="/archives/">读我的笔记 →</a><a href="/project/">看看项目 →</a><a href="https://github.com/128929">GitHub ↗</a><a href="/music/">音乐分享 →</a></div></div></section>`)

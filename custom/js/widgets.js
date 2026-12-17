@@ -8,7 +8,9 @@
     </aside>
     <dialog id="finder" aria-label="站内搜索"><button class="dismiss" aria-label="关闭">×</button>
       <input type="search" placeholder="搜索文章、笔记、技术关键词…" aria-label="搜索内容" autocomplete="off">
-      <div id="matches"></div><small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small>
+      <div id="matches"></div><small id="finder-status" role="status"></small>
+      <a href="/search/" id="finder-all">按分类查看 →</a>
+      <small>↑ ↓ 选择　 Enter 打开　 Esc 关闭</small>
     </dialog>
     <dialog id="appearance" aria-label="外观设置"><button class="dismiss" aria-label="关闭">×</button><h2>外观与动效</h2>
       <label>页面配色<select id="scheme"><option value="night">深夜蓝</option><option value="day">晨雾白</option><option value="auto">跟随系统</option></select></label>
@@ -27,9 +29,10 @@
     b.onclick = () => b.parentNode.close()
     b.parentNode.onclick = e => { if(e.target === b.parentNode && !e.target.matches(':hover')) e.target.close() }
   })
+  document.getElementById('forest-bar')?.append(document.querySelector('.home-dock'))
   const finder = $('#finder'), input = $('#finder input'), matches = $('#matches')
-  let catalog = [], selected = 0, failed = false
-  const url = item => item.kind==='note' ? '/notes/?file='+encodeURIComponent(item.url.split('/').pop()) : item.url
+  const finderStatus = $('#finder-status'), finderAll = $('#finder-all')
+  let search, selected = 0, failed = false, waiting = false
   function select(n) {
     const links = matches.children
     if(!links.length) return
@@ -37,24 +40,39 @@
     for(const a of links) a.classList.toggle('chosen', a===links[selected])
     links[selected].scrollIntoView({block:'nearest'})
   }
-  function render() {
+  function render(keepSelection = false) {
+    if (!finder.open) return
+    const previous = keepSelection && matches.children[selected]?.href
+    const q = input.value.trim()
+    finderAll.href = q ? '/search/?q=' + encodeURIComponent(q) : '/search/'
     matches.replaceChildren()
-    const q = input.value.trim().toLowerCase()
-    for(const item of catalog) {
-      if(![item.title,item.category,item.summary].join(' ').toLowerCase().includes(q)) continue
+    if (!search) {
+      finderStatus.textContent = failed ? '无法加载目录，请刷新重试。' : '正在加载文章目录…'
+      return
+    }
+    const loading = q && !search.ready
+    if (loading && !waiting) {
+      waiting = true
+      search.loadBodies().then(() => render(true))
+    }
+    const results = search.find(q)
+    for (const item of results) {
       const a = document.createElement('a'), meta = document.createElement('small')
-      a.href = url(item)
+      a.href = search.url(item)
       meta.textContent = (item.kind==='note'?'笔记':'文章')+'  /  '+item.category
       a.append(meta,item.title)
       matches.append(a)
     }
-    if(!matches.children.length) matches.textContent = failed?'索引加载失败，请刷新重试。':catalog.length?'没有匹配内容，试试「机器人」或「Linux」。':'正在加载…'
-    select(0)
+    const summary = results.length ? '找到 ' + results.length + ' 篇' : '没有匹配内容'
+    finderStatus.textContent = loading ? '正在搜索正文…' :
+      summary + (q && search.failed ? ' · 部分正文未能加载，请刷新重试' : '')
+    const position = previous ? [...matches.children].findIndex(link => link.href === previous) : -1
+    select(Math.max(0, position))
   }
   function openSearch(query='') {
     finder.showModal(); input.value=query; input.focus(); render()
   }
-  input.oninput=render
+  input.oninput=()=>render()
   input.onkeydown=e=>{
     if(e.isComposing) return
     if(e.key==='Escape'){ e.preventDefault(); finder.close(); return }
@@ -73,11 +91,17 @@
   document.querySelectorAll('#forest-bar a[href="/search/"],.tutu-quick-grid a[href="/search/"]').forEach(a=>{
     a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();openSearch()}}
   })
-  fetch('/content/catalog.json').then(r=>r.json()).then(items=>{
-    catalog=items
+  import('./search-index.mjs?v=16').then(module=>module.getSearchIndex()).then(index=>{
+    search=index
+    const {items,url}=search
     window.dispatchEvent(new CustomEvent('forest-catalog',{detail:{items,url}}))
     if($('.topics'))for(const label of new Set([...items.map(x=>x.category),'Linux','CAN','MuJoCo'])){
-      const b=document.createElement('button');b.textContent=label;b.onclick=()=>openSearch(label);$('.topics').append(b)
+      const b = document.createElement('button')
+      b.dataset.topic = ['开发工具','Linux','MuJoCo'].includes(label) ? 'tools' :
+        ['嵌入式通信','系统架构','CAN'].includes(label) ? 'systems' : 'general'
+      b.textContent = label
+      b.onclick = () => openSearch(label)
+      $('.topics').append(b)
     }
     if(finder.open)render()
   }).catch(()=>{failed=true;if($('.topics'))$('.topics').textContent='请刷新以加载技术标签';if(finder.open)render()})

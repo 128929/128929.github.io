@@ -4,18 +4,18 @@
 @media(min-aspect-ratio:16/9){ #page-header.full_page {background-size:calc(100% + 20px) auto!important} }
 #page-header.full_page:after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#100e2026,transparent 30%,#1f101822 55%,transparent 69%,#101a2c 100%);z-index:0}
 #autumn-air {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-#page-header #site-info,#page-header #scroll-down {z-index:2}
-#page-header #scroll-down { bottom:25px;cursor:pointer }
+#page-header #site-info {z-index:2}
 #nav .nav-site-title {display:inline-flex;align-items:center;gap:9px;font:bold 22px Georgia,serif;color:#fff4e4!important}
 .tutu-logo {width:27px;height:27px;color:#ffb075;transform:rotate(14deg)}
 #nav .menus_items>.menus_item {vertical-align:middle; margin:0 3px}
 #nav .menus_items>.menus_item>.site-page {display:inline-flex;align-items:center;height:44px;gap:4px;padding:0 4px;box-sizing:border-box}
 #nav #menus .site-page[href="/"] {color:#ffcb9e!important}
-#site-info .home-motto {min-height:1.6em;letter-spacing:.15em;text-indent:.15em}
+#site-info .home-motto {min-height:1.6em}
 .home-motto.typing:after {content:'';position:absolute;width:1px;height:1.15em;background:#ffdaa9;margin: .2em 0 0 .15em;animation:blink 1.1s steps(2) infinite}
 @keyframes blink {50%{opacity:0}}
-.home-social {display:flex;justify-content:center;gap:14px;margin-top:24px}
-#site-info .home-social a {display:grid;place-items:center;width:40px;height:40px;line-height:1;font-size:17px;color:#fff5e5!important;border:1px solid #ffefdc55;border-radius:50%;background:#26191e40;backdrop-filter:blur(7px);transition:.25s}
+.home-social {display:flex;justify-content:center;gap:12px;margin-top:18px}
+#site-info .home-social a {display:grid;place-items:center;width:34px;height:34px;line-height:1;font-size:16px;color:#fff5e5!important;border:1px solid #ffefdc55;border-radius:50%;background:#26191e40;backdrop-filter:blur(7px);transition:.25s}
+@media(pointer:coarse),(max-width:600px){#site-info .home-social a {width:40px;height:40px}}
 #site-info .home-social a:hover {color:#ffd3a6!important;transform:translateY(-4px);box-shadow:0 0 18px #ffac6355}
 .no-stars #particle-canvas-dynamic {display:none!important}
 #content-inner #recent-posts {background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}
@@ -57,7 +57,7 @@
 @media(max-width:540px){.feed-nav>a {display:none}.filters {width:100%}#content-inner .feed-nav .filters button {font-size:13px;gap:4px}}
 @media(prefers-reduced-motion:reduce){.filters:before {transition:none}}
 #recent-posts [hidden],.home-dock [hidden] {display:none!important}
-#recent-posts .recent-post-items .recent-post-item {height:auto!important;min-height:244px;align-items:stretch}
+#recent-posts .recent-post-items .recent-post-item {height:auto!important;min-height:212px;align-items:stretch}
 #recent-posts .recent-post-item .recent-post-info {align-self:center;height:auto!important;min-width:0}
 #recent-posts .recent-post-item .post_cover {height:auto!important;position:relative}
 #recent-posts .recent-post-item .post_cover img {position:absolute;inset:0;object-fit:cover;width:100%;height:100%;transition:transform .65s}
@@ -65,7 +65,7 @@
 #recent-posts .recent-post-item .recent-post-info :is(.article-title,.content) {display:block!important;white-space:normal!important;overflow:visible!important;-webkit-line-clamp:unset!important;overflow-wrap:anywhere;background:none!important;-webkit-text-fill-color:currentColor;line-height:1.55;color:var(--ink)!important}
 #recent-posts .recent-post-item .recent-post-info .content {color:var(--muted)!important;font-size:var(--copy);line-height:1.85}
 #recent-posts .recent-post-item .recent-post-info :is(.article-meta-wrap,.article-title:hover) {color:var(--peach)!important}
-#home-notes {scroll-margin-top:90px}
+#home-notes {scroll-margin-top:145px}
 #content-inner #home-notes a, #content-inner #home-notes a span {color:var(--ink)!important;border-color:var(--line);font-size:var(--copy)}
 #content-inner #home-notes a:hover span,#content-inner #home-notes a:last-child {color:var(--peach)!important}
 #content-inner .filters button {background:transparent!important;box-shadow:none!important;border-radius:0!important}
@@ -114,7 +114,7 @@ html.morning body,html.morning #web_bg,html.morning #body-wrap {background:#eeea
 @media(prefers-reduced-motion:no-preference){.arrive {animation:arrive .55s ease-out both}@keyframes arrive{from{opacity:0;translate:0 14px}to{opacity:1;translate:0}}}
 @media(max-width:768px){
   #recent-posts .recent-post-items .recent-post-item {flex-direction:column!important}
-  #content-inner #recent-posts .recent-post-items .recent-post-item .post_cover {display:block!important;flex:0 0 180px!important;min-height:180px!important;height:180px!important;width:100%!important;order:-1;overflow:hidden}
+  #content-inner #recent-posts .recent-post-items .recent-post-item .post_cover {display:block!important;width:100%!important;order:-1;overflow:hidden}
   #content-inner #recent-posts .recent-post-items .recent-post-item .post_cover img {height:100%!important;object-fit:cover!important}
   html body #body-wrap #page-header.full_page {min-height:100svh!important;max-height:none!important}
   #recent-posts .recent-post-item .recent-post-info {width:100%!important;padding:18px!important}
@@ -123,6 +123,6 @@ html.morning body,html.morning #web_bg,html.morning #body-wrap {background:#eeea
   .tutu-quick-grid i {top:13px;left:10px;background:none!important;width:20px;height:20px}
   .filters :is(a,button){font-size:13px}
   .home-dock {right:7px;bottom:14px}.home-dock button {width:36px;height:36px}
-  #site-info .home-motto {font-size:14px;letter-spacing:.08em;white-space:nowrap}
+  #site-info .home-motto {letter-spacing:.035em;text-indent:.035em}
 }
 @media(prefers-reduced-motion:reduce){#page-header *,#content-inner *{animation:none!important;transition:none!important}}

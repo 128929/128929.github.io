@@ -11,7 +11,7 @@
   const nav=document.createElement('nav')
   nav.id='forest-bar';nav.setAttribute('aria-label','主导航')
   nav.innerHTML=`<a class="forest-brand" href="/">${logo} Tutu's Blog</a>
-    <button id="forest-toggle" aria-controls="forest-links" aria-expanded="false" aria-label="切换菜单">☰</button>
+    <button id="forest-toggle" aria-controls="forest-links" aria-expanded="false" aria-label="切换菜单"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div id="forest-links">
       <a data-key="home" href="/">首页</a>
       <div><button data-key="blog" aria-controls="blog-options">博客</button>
@@ -37,7 +37,7 @@
     if(e.key==='Escape'){if(b){expand();b.focus()}else{close();toggle.focus()}}
     if(e.key==='ArrowDown'&&Array.from(buttons).includes(e.target)){e.preventDefault();expand(e.target);e.target.nextElementSibling.firstChild.focus()}
   }
-  for(const ev of ['click','focusin'])document.addEventListener(ev,e=>{if(!nav.contains(e.target)||(ev==='click'&&e.target.closest('a')))close()})
+  for(const ev of ['click','focusin'])document.addEventListener(ev,e=>{if(!nav.contains(e.target)||(ev==='click'&&e.target.closest('a,.home-dock')))close()})
   window.addEventListener('pageshow',close)
   window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>35),{passive:true})
   if(!section)return

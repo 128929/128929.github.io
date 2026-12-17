@@ -1,18 +1,28 @@
 .forest-ready :is(#nav,#sidebar,body>nav.nav,body>nav.tool-nav,body>nav.kb-nav,.hub-standalone>nav.hub-actions),#appearance label[hidden]{display:none!important}
 #forest-bar,#forest-bar *{box-sizing:border-box}
-#forest-bar{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;z-index:2001;height:64px;padding:0 4vw;background:#11152266;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18;transition:background .3s;line-height:1.2}
-#forest-bar.scrolled,.forest-inner #forest-bar{background:#101828df}
-#forest-bar :is(a,button){display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#fff4e7!important;text-decoration:none!important;background:transparent!important;border:1px solid transparent;box-shadow:none!important;border-radius:22px;padding:0 15px;height:38px;font:500 15px/1.2 system-ui,'Microsoft YaHei',sans-serif;letter-spacing:.04em;transition:.2s;white-space:nowrap}
-#forest-bar .forest-brand{font:bold 22px Georgia,serif;letter-spacing:0;padding:0}
+#forest-bar{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;z-index:2001;height:64px;--nav-gutter:4vw;padding:0 var(--nav-gutter);background:#11152266;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18;transition:background .3s;line-height:1.2}
+#forest-bar.scrolled,.forest-inner #forest-bar{background:#101a2c}
+#forest-bar :is(a,button){display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#fff4e7!important;text-decoration:none!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:22px;padding:0 12px;height:38px;font:500 15px/1.2 system-ui,'Microsoft YaHei',sans-serif;letter-spacing:.04em;transition:.2s;white-space:nowrap}
+#forest-bar .forest-brand{gap:11px;font:bold 22px Georgia,serif;letter-spacing:0;padding:0;margin-right:auto}
 .forest-brand svg{color:#ffb075;transform:rotate(14deg)}
 #forest-links{display:flex;align-items:center;gap:clamp(3px,.7vw,14px)}
 #forest-links>div{position:relative}
-#forest-links :is([aria-current],a:hover,button:hover,[aria-expanded=true]){background:#ffd09c20!important;color:#ffd2a9!important;border-color:#ffcb942e}
+#forest-links :is([aria-current],a:hover,button:hover,[aria-expanded=true]){background:#ffd09c17!important;color:#ffd2a9!important}
 #forest-links button:after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px;transition:.25s}
 #forest-links button[aria-expanded=true]:after{transform:rotate(225deg);margin-top:3px}
 #forest-links>div>div:not([hidden]){position:absolute;display:grid;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:158px;padding:8px;background:#111b2dfa;border:1px solid #ffffff20;border-radius:16px;box-shadow:0 14px 36px #06081455}
 #forest-links>div>div a{justify-content:flex-start;font-size:14px;border-radius:9px}
-#forest-links [data-key=search]{border-color:#ffffff40;font-size:14px}
+#forest-links [data-key=search]{font-size:14px;background:#08112245!important;box-shadow:inset 0 0 0 1px #ffefdd4a!important}
+#forest-bar .home-dock {position:static;display:flex;align-items:center;gap:2px;margin-left:8px}
+#forest-bar .home-dock button:not(#progress),#forest-bar #forest-toggle {width:40px;height:40px;padding:0;border:0;background:transparent!important;backdrop-filter:none}
+#forest-bar .home-dock button:not(#progress):hover,#forest-bar #forest-toggle:hover {background:#fff2dc17!important;color:#ffc997!important}
+#forest-bar #find-post {display:none}
+/* Replace the maple while reading, so the tools never float over article text. */
+#forest-bar:has(#progress:not([hidden])) .forest-brand svg {visibility:hidden}
+#forest-bar #progress {position:absolute;left:calc(var(--nav-gutter) - 3px);top:50%;transform:translateY(-50%);width:33px;height:33px;border:0;padding:0;font:11px system-ui;letter-spacing:0;background:radial-gradient(circle,#152035 62%,transparent 64%),conic-gradient(#ffbd8a var(--read),#52617a 0)!important}
+#forest-bar #progress:hover {font-size:0}
+#forest-bar #progress[hidden]{display:none}
+#forest-bar #progress:focus-visible {outline-offset:1px}
 #forest-links kbd{font:11px system-ui;padding:2px 6px;border:1px solid #ffffff36;border-radius:5px;color:#ffefde;background:#ffffff0d}
 #forest-bar #forest-toggle{display:none}
 #forest-bar :focus-visible{outline:2px solid #ffc694;outline-offset:2px}
@@ -57,6 +67,12 @@
 .forest-ready dialog button{color:inherit}
 .forest-ready .home-dock button{padding:0;box-sizing:border-box}
 .forest-ready #appearance label[hidden]{display:none!important}
+#finder button.dismiss,#appearance button.dismiss {background:none!important;border:0!important;padding:0 4px;line-height:1.5;color:var(--muted)!important}
+#finder #finder-all {display:inline-flex;color:var(--peach)!important;align-items:center;min-height:36px;text-decoration:none;font-size:14px}
+#finder #finder-status {color:var(--muted);font-size:13px}
+#finder #matches a {text-shadow:none}
+#finder #matches .chosen {box-shadow:inset 3px 0 var(--peach)}
+#finder :focus-visible,#appearance :focus-visible {outline:2px solid var(--peach);outline-offset:2px}
 .forest-ready #matches a{color:var(--ink)!important;text-decoration:none}
 .forest-inner .live-tags{justify-content:center;margin:16px 0 32px}
 .tutu-bio {display:flex;gap:28px;align-items:center;flex-wrap:wrap}
@@ -70,13 +86,16 @@ html.morning.forest-inner body #body-wrap #content-inner #archive .content-hub a
 .forest-ready .home-dock{font-family:system-ui}
 .forest-ready .home-dock button {border:1px solid #ffffff38}
 @media(max-width:900px){
- #forest-bar{height:58px;padding:0 18px}
- #forest-bar #forest-toggle{display:flex;font-size:22px;padding:0 8px}
+ #forest-bar{height:58px;--nav-gutter:16px}
+ #forest-bar #forest-toggle{display:flex;order:1}
+ #forest-bar #find-post {display:flex}
+ #forest-bar:has(#find-post) [data-key=search]{display:none}
  #forest-toggle[aria-expanded=false]+#forest-links{display:none}
  #forest-links{position:absolute;right:12px;top:63px;width:min(280px,92vw);max-height:78svh;overflow:auto;background:#101b2dfc;border:1px solid #ffffff26;border-radius:18px;padding:12px;display:grid;gap:4px;box-shadow:0 14px 36px #06081455}
  #forest-links :is(a,button){justify-content:space-between;width:100%;height:42px}
  #forest-links>div>div:not([hidden]){position:static;transform:none;width:100%;background:#ffffff08;border:0;box-shadow:none;padding:4px 10px}
  #forest-links kbd{display:none}
+ #forest-bar .home-dock{margin-left:0;gap:0}
 }
 @media(max-width:740px){.forest-inner .hub-grid,.featured-work .hub-card{grid-template-columns:1fr}.featured-work .hub-card{padding:15px}.featured-work .hub-card .work-art{grid-row:auto;min-height:165px;margin-bottom:12px;height:165px}.work-tabs button{padding:8px 13px!important}.forest-inner .home-dock{bottom:16px}.forest-inner .hub-card{padding:16px}}
 
@@ -85,19 +104,20 @@ html.morning.forest-inner body #body-wrap #content-inner #archive .content-hub a
 #particle-canvas-dynamic {max-width:100%!important}
 html body #body-wrap {overflow-x:clip!important}
 @media(max-width:900px){
- html.forest-ready:not(.forest-inner):not(.hide-aside) #body-wrap #content-inner #aside-content {display:block!important;margin:22px auto!important}
+ html.forest-ready:not(.forest-inner):not(.hide-aside) #body-wrap #content-inner #aside-content {display:contents!important}
  html.forest-ready:not(.forest-inner) #content-inner #aside-content .card-widget {width:100%!important;box-sizing:border-box}
 }
 html.forest-ready,html.forest-ready body {background-attachment:scroll!important}
 html.forest-ready #page-header.layered {overflow:clip;background-image:none!important;isolation:isolate}
 .layered .scenery {position:absolute;inset:-10px;background-size:cover;background-position:center;transition:transform .32s ease-out;pointer-events:none;z-index:-1}
 .forest-ready .home-social i,.forest-ready i svg {vertical-align:middle;line-height:1}
-#scroll-down i svg {width:28px;height:28px}
+
 .forest-ready #footer {animation:none!important;backdrop-filter:none!important}
+.forest-ready #footer::before,.forest-ready #footer::after {content:none!important}
+.forest-ready #body-wrap {border:0!important;border-radius:0!important}
+.forest-ready #read-progress .pct {display:none!important}
 html.in-motion body #content-inner :is(.recent-post-item,.card-widget,.tutu-quick-grid a,#page,#archive,.hub-card,.hub-reader),html.in-motion body :is(#forest-bar,.home-dock button,.home-social a,.hub-reader,.kb-card,.hub-card) {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.forest-ready #body-wrap #page-header.full_page {height:100svh!important;min-height:360px!important;max-height:none!important}
-html.forest-ready #page-header.full_page #site-info #site-title {font-size:clamp(35px,min(6vw,10svh),84px)!important}
-html.forest-ready #site-info .home-motto {font-size:clamp(13px,1.4vw,20px);white-space:normal;overflow-wrap:anywhere}
 html.forest-ready:not(.forest-inner) #content-inner {box-sizing:border-box;margin-inline:auto!important;width:min(94%,1490px)!important;max-width:none!important;gap:clamp(16px,2vw,30px);padding-inline:0!important}
 html.forest-ready #content-inner :is(#recent-posts,#aside-content,.recent-post-info,.home-notes a span){min-width:0;overflow-wrap:anywhere}
 @media(min-width:901px){
@@ -106,9 +126,8 @@ html.forest-ready #content-inner :is(#recent-posts,#aside-content,.recent-post-i
 }
 @media(max-width:1099px){#recent-posts .tutu-quick-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
- html.forest-ready:not(.forest-inner) #content-inner {display:block!important;width:92%!important;padding-top:22px!important}
+ html.forest-ready:not(.forest-inner) #content-inner {display:flex!important;flex-direction:column;align-items:stretch;width:92%!important;padding-top:18px!important}
  html.forest-ready:not(.forest-inner) #content-inner :is(#recent-posts,#aside-content){width:100%!important;max-width:none!important;padding-inline:0!important}
- html.forest-ready #page-header.full_page #site-info #site-title{font-size:clamp(36px,10vw,56px)!important}
  .forest-ready .home-dock {right:8px;bottom:calc(14px + env(safe-area-inset-bottom))}
  .forest-ready #content-inner .home-notes {padding:16px}
 }
@@ -119,13 +138,11 @@ html.forest-ready #content-inner :is(#recent-posts,#aside-content,.recent-post-i
  .forest-inner #content-inner .work-tabs button {padding-inline:9px!important}
  .forest-ready #appearance {padding:16px}
  .forest-ready #appearance input[type=range]{max-width:42%}
- .forest-ready #forest-bar .forest-brand {font-size:19px}
- .forest-ready #content-inner .recent-post-item .post_cover {flex-basis:clamp(145px,46vw,205px)!important;min-height:0!important}
+ .forest-ready #forest-bar .forest-brand {font-size:clamp(16px,5vw,19px)}
 }
 @media(max-height:500px){
  .forest-ready .home-social{margin-top:10px}
  .forest-ready .autumn-mark {margin-block:6px}
- html.forest-ready #page-header.full_page #site-info #site-title {font-size:36px!important}
- #page-header #scroll-down {bottom:8px}
+
  .forest-ready #forest-bar {height:50px}
 }
